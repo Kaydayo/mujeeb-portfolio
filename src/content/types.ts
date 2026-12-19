@@ -45,3 +45,22 @@ export interface RecordEntry {
   doc?: { src: string; alt: string; note: string };  // a copy of the certificate, shown on the record page
   poster: PosterDesign;
 }
+
+/** A product with its own page at /work/<slug>/. `color` is the product's brand colour, `tint` a pale version of it. */
+export interface Project {
+  slug: string; name: string; tagline: string; year: string; status: string; site?: string;
+  color: string; tint: string;
+  summary: string; problem: string; stack: string[];
+  features: { t: string; p: string }[];
+  flow: { n: string; d: string }[];            // left-to-right architecture strip
+  cover?: string;                               // hero image; a drawn cover is used when missing
+  clips: Clip[];                                // demo videos; a missing file falls back to the drawn cover
+  gallery: { src: string; alt: string }[];
+}
+
+/** A long-form engineering case study on /systems/. `diagram` picks the animated drawing. */
+export interface SystemStudy {
+  slug: CaseFile["f"]; n: string; t: string; tags: string[]; lede: string;
+  steps: { k: string; t: string; p: string }[];
+  rules: string[];
+}

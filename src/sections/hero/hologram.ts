@@ -32,7 +32,7 @@ async function fetchBytes(url: string) {
 
 /** Instantiate the WASM engine. Resolves to its size in bytes (shown in the boot log). */
 export async function loadHolo(): Promise<number> {
-  const bytes = await fetchBytes("assets/holo.wasm");
+  const bytes = await fetchBytes("/assets/holo.wasm");
   const { instance } = await WebAssembly.instantiate(bytes, {});
   H = instance.exports as unknown as HoloWasm;
   return bytes.length;
@@ -43,7 +43,7 @@ export async function loadHolo(): Promise<number> {
  * File format: int16 × 5 per point (x, y, z, shade, jaw), scaled by 1e4.
  */
 export async function loadPortrait(limit: number): Promise<number> {
-  const q = new Int16Array((await fetchBytes("assets/portrait.bin")).buffer);
+  const q = new Int16Array((await fetchBytes("/assets/portrait.bin")).buffer);
   const n = Math.min(limit, q.length / 5, H.max_points());
   const mem = H.memory.buffer;
   const home = new Float32Array(mem, H.home_ptr(), n * 3), shade = new Float32Array(mem, H.shade_ptr(), n), jaw = new Float32Array(mem, H.jaw_ptr(), n);
